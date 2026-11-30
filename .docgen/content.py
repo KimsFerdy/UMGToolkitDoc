@@ -1,0 +1,52 @@
+MODULES = ['c_start', 'c_layout', 'c_radial', 'c_progress', 'c_systems', 'c_hud', 'c_menus', 'c_advanced']
+
+EXTRA_NAMES = {
+    'UUMGGrouperPanelBase': 'Panel Base',
+    'UUMGGrouperSlot': 'Grouper Slot',
+    'UUMGGrouperRowBase': 'Row Base',
+    'UUMGGrouperRowBase_Bool': 'Bool Row',
+    'UUMGGrouperRowBase_Float': 'Float Row',
+    'UUMGGrouperRowBase_Int': 'Int Row',
+    'UUMGGrouperTreeSlot': 'Tree Slot',
+    'UUMGGrouperSkillWebSlot': 'Skill Web Slot',
+    'UUMGGrouperRadarSlot': 'Radar Slot',
+    'UUMGGrouperBentoGridSlot': 'Bento Grid Slot',
+    'UUMGGrouperTimelineSlot': 'Timeline Slot',
+    'UUMGGrouperFlowBoxSlot': 'Flow Box Slot',
+    'UUMGGrouperFillFlowSlot': 'Fill Flow Slot',
+    'UUMGGrouperAccordionFlowSlot': 'Accordion Flow Slot',
+    'UUMGGrouperTabFolderSlot': 'Tab Folder Slot',
+    'UUMGGrouperModalStackSlot': 'Modal Stack Slot',
+    'UUMGGrouperLeaderboardSlot': 'Leaderboard Slot',
+    'UUMGGrouperTreeData': 'Tree Data',
+    'UUMGGrouperSkillWebData': 'Skill Web Data',
+    'UUMGGrouperRewardLadderData': 'Reward Ladder Data',
+}
+
+SKIP_TYPES = set()
+
+SUMMARY = [
+    ('Getting Started', ['getting-started/installation', 'getting-started/quick-start', 'getting-started/core-concepts']),
+    ('Layout Panels', ['layout/grid-panel', 'layout/oblique-panel', 'layout/circular-panel', 'layout/triangular-panel',
+                       'layout/hexagonal-panel', 'layout/radar-panel', 'layout/bento-grid-panel', 'layout/orbital-stat-viewer',
+                       'layout/flow-box', 'layout/fill-flow', 'layout/accordion-flow']),
+    ('Radial Menus', ['radial/radial-menu', 'radial/multi-ring-radial-menu', 'radial/radial-button', 'radial/radial-arc-button']),
+    ('Progress Bars & Gauges', ['progress/radial-progress-bar', 'progress/segmented-arc-gauge', 'progress/hexagonal-progress-ring',
+                                'progress/striped-progress-bar', 'progress/zigzag-progress-bar', 'progress/orb-progress-bar',
+                                'progress/stacked-bar', 'progress/layered-resource-bar', 'progress/dominance-radial',
+                                'progress/dominance-bar', 'progress/quick-ability-bar']),
+    ('Trees & Progression', ['systems/tree-panel', 'systems/reward-ladder', 'systems/skill-web']),
+    ('Inventory & Shop', ['inventory/inventory-grid', 'inventory/equipment-slots-ring', 'inventory/shop-carousel',
+                          'inventory/tactical-formation-selector', 'inventory/player-card']),
+    ('HUD & World-Space UI', ['hud/minimap-radar', 'hud/world-follower', 'hud/presenter', 'hud/floating-combat-text',
+                              'hud/notification-feed', 'hud/crosshair-modifiers']),
+    ('Charts', ['charts/sparkline', 'charts/data-chart', 'charts/radar-chart', 'charts/trading-chart']),
+    ('Menus & Lists', ['menus/tab-folder', 'menus/modal-stack-manager', 'menus/timeline-scroll-panel', 'menus/leaderboard-ladder']),
+    ('Settings Menus', ['settings/settings-rows', 'settings/button', 'settings/toggle-switch', 'settings/slider']),
+    ('Input', ['input/analog-cursor']),
+    ('Editor Tools', ['editor/nine-slice-editor']),
+    ('Recipes', ['recipes/weapon-wheel', 'recipes/talent-tree', 'recipes/inventory-screen', 'recipes/options-menu',
+                 'recipes/enemy-nameplates', 'recipes/stock-market-minigame']),
+    ('Reference', ['reference/all-widgets', 'reference/widget-helpers', 'reference/conventions']),
+    ('Help', ['advanced/known-limitations', 'advanced/troubleshooting', 'advanced/faq', 'advanced/changelog']),
+]
