@@ -16,7 +16,7 @@ You give it a position, it sends real mouse events at that spot through the same
 
 1. Drag **Analog Cursor** into a full-screen Canvas slot.
 2. Drop an Image inside for the cursor graphic (optional).
-3. Every frame, add your stick value (times speed and delta time) to a position variable and call **Set Cursor Position**.
+3. Every frame, run your stick value through **Apply Radial Deadzone**, then call **Move Cursor By Input** with the result. Set **Speed** to your pixels per second times delta seconds.
 4. On your confirm button, call **Press** on pressed and **Release** on released.
 
 ## Tips & Gotchas
@@ -24,7 +24,8 @@ You give it a position, it sends real mouse events at that spot through the same
 * Run one enabled cursor per **User Index**. Two for the same user will fight.
 * The cursor graphic never blocks clicks.
 * Untick **Enabled** to stop events while keeping the graphic moving.
-* Clamp your position to the screen size yourself.
+* **Lock To Screen** is on by default, so there is no need to clamp the position yourself. **Screen Edge Padding** stops the cursor short of the edge.
+* Want to place the cursor directly, from touch or a D-pad step? Use **Set Cursor Position** instead.
 
 ## Reference
 
@@ -34,6 +35,8 @@ You give it a position, it sends real mouse events at that spot through the same
 | --- | --- | --- | --- |
 | `Enabled` | Boolean | `true` | While false, position changes still move the on-screen visual (if any) but no pointer events reach UMG or the world - Press/Release become no-ops too. |
 | `User Index` | Integer | `0` | Which local/Slate user this cursor acts as - 0 is the primary local player. Only relevant for local multiplayer. |
+| `Lock To Screen` | Boolean | `true` | Keeps the cursor inside the game screen, however this widget is sized or placed. In the Designer preview it uses the widget's own box instead. |
+| `Screen Edge Padding` | Float | `0` | How far inside the screen edge the cursor stops, in pixels. Only used while bLockToScreen is on. |
 | `World Trace Channel` | Collision Channel | `ECC_Visibility` | Trace channel GetWorldHitResult uses. |
 | `World Trace Distance` | Float | `100000` | How far GetWorldHitResult traces before giving up. |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
@@ -55,7 +58,9 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 | Function | Returns | What it does |
 | --- | --- | --- |
+| `Apply Radial Deadzone(Vector 2D Input, Float Deadzone = 0.20)` | Vector 2D | Removes small stick inputs and remaps the remaining magnitude to 0-1. @param Input The raw 2D stick input. @param Deadzone The input magnitude below which the output is zero; clamped to 0-1. @return The normalized input direction with its magnitude remapped outside the deadzone. *(pure)* *(static)* |
 | `Set Cursor Position(Vector 2D New Local Position)` |  | Moves the cursor - NewLocalPosition is in this widget's own local space. Triggers a synthetic hover move (see class comment) once the position actually changes; safe to call every frame with an unchanged value, nothing extra is sent while stationary. |
+| `Move Cursor By Input(Vector 2D Input, Float Speed)` |  | Moves the cursor by the input vector scaled by speed. @param Input The 2D movement input, such as a gamepad stick value. @param Speed The distance to move per unit of input for this call. |
 | `Get Cursor Position()` | Vector 2D | Current cursor position, in this widget's own local space. *(pure)* |
 | `Press()` |  | Presses (left-mouse-equivalent) at the current position - hovers/clicks whatever real UMG widget is currently there. No-op if already pressed or bEnabled is false. |
 | `Release()` |  | Releases a press started by Press(). No-op if not currently pressed. |
