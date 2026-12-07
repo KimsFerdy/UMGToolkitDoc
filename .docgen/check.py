@@ -1,4 +1,5 @@
 import re, json, importlib.util, os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.argv=['x','..','../../UMGToolkit/GIF_LIST.md']
 HERE=os.path.dirname(os.path.abspath(__file__))
 spec=importlib.util.spec_from_file_location('gen',os.path.join(HERE,'gen.py')); g=importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
