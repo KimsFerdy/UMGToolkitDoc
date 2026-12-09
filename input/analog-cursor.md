@@ -58,9 +58,9 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 | Function | Returns | What it does |
 | --- | --- | --- |
-| `Apply Radial Deadzone(Vector 2D Input, Float Deadzone = 0.20)` | Vector 2D | Removes small stick inputs and remaps the remaining magnitude to 0-1. @param Input The raw 2D stick input. @param Deadzone The input magnitude below which the output is zero; clamped to 0-1. @return The normalized input direction with its magnitude remapped outside the deadzone. *(pure)* *(static)* |
+| `Apply Radial Deadzone(Vector 2D Input, Float Deadzone = 0.20)` | Vector 2D | Removes small stick inputs and remaps the remaining magnitude to 0-1.<br>`Input`: The raw 2D stick input.<br>`Deadzone`: The input magnitude below which the output is zero; clamped to 0-1.<br>Returns: The normalized input direction with its magnitude remapped outside the deadzone. *(pure)* *(static)* |
 | `Set Cursor Position(Vector 2D New Local Position)` |  | Moves the cursor - NewLocalPosition is in this widget's own local space. Triggers a synthetic hover move (see class comment) once the position actually changes; safe to call every frame with an unchanged value, nothing extra is sent while stationary. |
-| `Move Cursor By Input(Vector 2D Input, Float Speed)` |  | Moves the cursor by the input vector scaled by speed. @param Input The 2D movement input, such as a gamepad stick value. @param Speed The distance to move per unit of input for this call. |
+| `Move Cursor By Input(Vector 2D Input, Float Speed)` |  | Moves the cursor by the input vector scaled by speed.<br>`Input`: The 2D movement input, such as a gamepad stick value.<br>`Speed`: The distance to move per unit of input for this call. |
 | `Get Cursor Position()` | Vector 2D | Current cursor position, in this widget's own local space. *(pure)* |
 | `Press()` |  | Presses (left-mouse-equivalent) at the current position - hovers/clicks whatever real UMG widget is currently there. No-op if already pressed or bEnabled is false. |
 | `Release()` |  | Releases a press started by Press(). No-op if not currently pressed. |

@@ -24,6 +24,7 @@ Radial Arc Button draws its own curved band, so you don't need pre-bent art. Ins
 * Icons inside sit in the middle of the band, not the middle of the circle.
 * **Arc Resolution** sets how smooth the curve is. 12 is plenty for most wheels.
 * On its own (outside a ring), Inner and Outer Radius are plain pixel distances.
+* Inside a Circular Panel or Radial Menu, **Arc Start Angle** and **Arc End Angle** are greyed out: the panel sets them from the wedge slice.
 
 ## Reference
 
@@ -35,8 +36,8 @@ Radial Arc Button draws its own curved band, so you don't need pre-bent art. Ins
 | `Inner Radius` | Float | `-20` |  |
 | `Outer Radius` | Float | `20` |  |
 | `Arc Resolution` | Integer | `12` |  |
-| `Arc Start Angle` | Float | `-22.5` |  |
-| `Arc End Angle` | Float | `22.5` |  |
+| `Arc Start Angle` | Float | `-22.5` | Where the arc starts, in degrees (0 = right, Y-down). Only used on a standalone button: inside a Circular Panel or Radial Menu the panel sets it from the wedge's slot every layout, so it's greyed out there. |
+| `Arc End Angle` | Float | `22.5` | Where the arc ends, in degrees. Same rule as ArcStartAngle: greyed out and panel-driven inside a Circular Panel or Radial Menu. |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
 
 ### Child Slot Properties
@@ -56,7 +57,8 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 | Function | Returns | What it does |
 | --- | --- | --- |
-| `Set Arc Range(Float In Start Angle, Float In End Angle)` |  | Sets ArcStartAngle/ArcEndAngle and immediately pushes them to the underlying arc widget, if it already exists. Called automatically by the owning Circular Panel/Radial Menu every layout pass. |
+| `Is Arc Range Driven By Panel()` | Boolean | True when this button sits in a Circular Panel or Radial Menu, which means the panel owns ArcStartAngle/ArcEndAngle.<br>Returns: Whether the arc range is driven by the parent panel. *(pure)* |
+| `Set Arc Range(Float In Start Angle, Float In End Angle)` |  | Sets ArcStartAngle/ArcEndAngle and immediately pushes them to the underlying arc widget, if it already exists. Called automatically by the owning Circular Panel/Radial Menu every layout pass, so calling it yourself only sticks on a standalone button. |
 | `Set Effective Radii(Float In Effective Inner Radius, Float In Effective Outer Radius)` |  | Pushes the actual absolute pixel radii the arc is drawn at (and that this button's own child content's arc-midpoint default is computed from) down to the underlying Slate widget - WITHOUT touching the authored InnerRadius/OuterRadius offset properties above, so repeated layout passes never compound this owning panel's Radius into them more than once. Called automatically by the owning Circular Panel/Radial Menu every layout pass with Radius + InnerRadius/OuterRadius already added in; only call this by hand if using this widget somewhere other than direct wedge content. |
 | `Set Inner Radius(Float New Inner Radius)` |  | Runtime setters for the remaining style properties. Necessary because a plain Blueprint "Set" node on a BlueprintReadWrite UPROPERTY only writes the variable in memory - unlike editing the same property in the Designer (which routes through PostEditChangeProperty), it does nothing to the already-built underlying Slate widget, so the change would silently not appear until something else happened to force a full rebuild. These push the change through immediately. |
 | `Set Outer Radius(Float New Outer Radius)` |  | See SetInnerRadius. Also asks the owning Circular Panel/Radial Menu to refresh its layout, since OuterRadius drives that panel's own auto-sizing of this wedge's slot (see RearrangeChildren) - without that, the slot's own bounding/hit-test box wouldn't grow or shrink to match. |

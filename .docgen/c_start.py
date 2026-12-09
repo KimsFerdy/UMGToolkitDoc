@@ -87,7 +87,7 @@ Add the widget to the viewport from your Player Controller or Level Blueprint (*
 ('6. Add a Gamepad (Optional)', '''While the wheel is open, every frame:
 
 1. Read your stick as a 2D vector.
-2. Call **Update Selection From Direction** with it. If pushing up selects the bottom wedge, flip the Y (multiply Y by -1).
+2. Call **Update Selection From Direction** with it, as it comes. The menu flips Y for you (**Input Y Points Up**).
 3. On your confirm button, call **Confirm Selection**.
 
 Both go through the same hover and select events as the mouse, so your highlight code from step 4 just works.'''),

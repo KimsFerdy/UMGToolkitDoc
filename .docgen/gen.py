@@ -57,6 +57,9 @@ def clean_doc(s):
     s = ' '.join(sentences)
     s = re.sub(r'\b[UFE]UMGGrouper\w+', lambda m: friendly(m.group(0)), s)
     s = re.sub(r'\b(\w+)::(\w+)', lambda m: m.group(2) if m.group(1).startswith(('UMGGrouper', 'EUMG')) else m.group(0), s)
+    s = re.sub(r'\s*@param\s+(\w+)\s*', lambda m: '<br>`' + disp(m.group(1)) + '`: ', s)
+    s = re.sub(r'\s*@return\s*', '<br>Returns: ', s)
+    s = re.sub(r'^(<br>)+', '', s)
     return s.replace('|', '\\|').replace('\n', ' ').strip()
 
 

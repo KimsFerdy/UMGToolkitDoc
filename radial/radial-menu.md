@@ -19,11 +19,45 @@ Radial Menu is a [Circular Panel](../layout/circular-panel.md) that turns the wh
 3. Add children: [Radial Arc Button](radial-arc-button.md) for drawn slices, [Radial Button](radial-button.md) for your own wedge art, or plain Images.
 4. Bind **On Wedge Hovered** / **On Wedge Unhovered** for your highlight and **On Wedge Selected** for the pick.
 
+## Which Wedge Is Which
+
+Wedges are the menu's children in Hierarchy order. **#0** sits at **Start Angle** (0 = right, 90 = down) and the rest follow clockwise, or counter-clockwise with **Clockwise** off. Each wedge owns the slice centered on it, and that slice is exactly what the mouse and stick test against.
+
+Tick **Show Wedge Debug** to see it: every wedge's number and angle range, the slice edges, and a green arrow showing where #0 starts and which way the count goes. In Play it also shows the hovered wedge in yellow and the stick direction as a blue line. Turn it off before you ship.
+
+## Choosing How Selection Works
+
+**Selection Mode** decides how many wedges stay selected:
+
+* **Single**: one at a time. Selecting another fires **On Wedge Deselected** for the old one.
+* **Multi**: any number. Confirming a selected wedge again unselects it.
+
+**Select Trigger** decides what turns a hover into a selection:
+
+| Trigger | How it plays | Typical game |
+| --- | --- | --- |
+| **On Hover** | Hovering selects right away | Fast wheels: flick and close |
+| **On Confirm** | Hover, then click or call **Confirm Selection** | Pick, confirm, close |
+| **On Stick Release** | Flick the stick at a wedge, let go | Open, flick, release |
+
+**On Wedge Selected** fires for every pick, so close the wheel from there. **On Selection Changed** fires once per change, handy for restyling every wedge from **Get Selected Wedges**. In Multi mode with On Hover, sweeping the stick selects every wedge it crosses.
+
 ## Gamepad
 
-Every frame the wheel is open, call **Update Selection From Direction** with your stick's 2D value. When the player presses confirm, call **Confirm Selection**. This uses the same hover state as the mouse, so the same events fire.
+Every frame the wheel is open, call **Update Selection From Direction** with the stick's raw value. Leave **Input Y Points Up** on and pushing up picks the top wedge, no flipping needed. When the player confirms, call **Confirm Selection**. It shares the hover state with the mouse, so the same events fire.
 
-Screen space has Y pointing down. If pushing up selects the bottom wedge, multiply the stick's Y by -1 first.
+For "hold a button, flick, release the button" wheels, tick **Keep Hover On Stick Center**. Otherwise the hover clears as the thumb leaves the stick, just before you confirm.
+
+## Mouse Steering (GTA-style)
+
+The cursor stays hidden and the mouse only steers a direction:
+
+1. Turn off **Use Cursor Pointer**.
+2. On the open key pressed: show the wheel and call **Reset Direction Input**.
+3. Every frame: pass the mouse delta (Enhanced Input **Mouse XY 2D-Axis**) to **Update Selection From Mouse Delta**.
+4. On the open key released: call **Confirm Selection**.
+
+**Mouse Delta Sensitivity** sets how short a flick reaches a wedge.
 
 ## Cancel
 
@@ -37,7 +71,8 @@ Players can drag one wedge onto another. **On Wedge Dropped** gives you both ind
 
 * The wheel draws no highlight. Use **Get Wedge Widget** with the event's index and scale, tint or animate it.
 * Wedge content is display only, so a Button inside a wedge won't get its own clicks. Use the wheel's events.
-* Index 0 is the first child in the Hierarchy and indexes go around in order.
+* Index 0 is the first child in the Hierarchy and indexes go around in order. **Show Wedge Debug** shows the numbers.
+* Call **Clear Selection** when the wheel opens if each opening should start with nothing selected.
 
 ## Reference
 
@@ -45,12 +80,20 @@ Players can drag one wedge onto another. **On Wedge Dropped** gives you both ind
 
 | Property | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `Dead Zone Radius` | Float | `0` | Distance from the panel's center, in pixels, below which a click/release/confirm counts as Cancel rather than resolving to the nearest wedge. 0 disables the dead zone entirely - every point on the disc, including dead-center, resolves to a wedge. |
+| `Dead Zone Radius` | Float | `0` | Radius in pixels of a "cancel" area in the middle of the wheel. A click or release inside it fires OnRadialMenuCancelled. 0 = no cancel area. |
+| `Stick Dead Zone` | Float | `0.25` | How far the stick has to be pushed (0-1) before it picks a wedge. Below this it counts as centered, so a drifting stick doesn't select anything. Also used for the virtual stick of UpdateSelectionFromMouseDelta. |
+| `Input Y Points Up` | Boolean | `true` | Gamepad sticks and Unreal's mouse axes report +Y as up, but the wheel's angles are Y-down like the screen. Leave this on and pass raw stick values and mouse deltas straight in; turn it off only if your input is already Y-down. |
+| `Selection Mode` | UMGGrouperRadialSelectionMode | `Single` | Single keeps one selected wedge (picking another drops the old one). Multi keeps any number, and confirming a selected wedge again unselects it. |
+| `Select Trigger` | UMGGrouperRadialSelectTrigger | `OnConfirm` | What turns the hovered wedge into a selected one: On Hover (instantly), On Confirm (click or ConfirmSelection), or On Stick Release (the stick going back to center). |
+| `Keep Hover On Stick Center` | Boolean | `false` | Keeps the last hovered wedge when the stick goes back to center instead of clearing it. Turn it on for "hold a button, flick, release the button" wheels, so the thumb leaving the stick doesn't lose the pick before ConfirmSelection. |
+| `Use Cursor Pointer` | Boolean | `true` | Lets the visible mouse cursor (and touch) hover and click wedges. Turn it off for GTA-style wheels where the cursor is hidden and the mouse only steers through UpdateSelectionFromMouseDelta. |
+| `Mouse Delta Sensitivity` | Float | `0.05` | How far one unit of mouse movement pushes the virtual stick in UpdateSelectionFromMouseDelta. Higher means a smaller flick picks a wedge. |
 | `Radius` | Float | `150` | Distance from the panel's center to each child's position, in pixels. *(from Circular Panel)* |
 | `Start Angle` | Float | `0` | Angle of the first child, in degrees. 0 = directly right of center, 90 = directly below (standard screen-space convention, Y-down). *(from Circular Panel)* |
 | `Sweep Angle` | Float | `360` | Total angle covered by all children, in degrees. 360 = full circle, 180 = hemisphere/half-circle, anything else = an arbitrary arc. *(from Circular Panel)* |
 | `Clockwise` | Boolean | `true` | If true, children proceed clockwise from StartAngle; if false, counter-clockwise. *(from Circular Panel)* |
 | `Wedge Margin Degrees` | Float | `0` | Angular gap, in degrees, subtracted symmetrically from each wedge's angular allocation before it's handed to that wedge's content - visible spacing between wedges. Only Radial Arc Button actually has a rendered angular span for this to shrink (a Radial Button rotates a flat image with no "span" concept, so this has no visible effect on one); everything else about this panel's placement math is unaffected. Expressed in degrees rather than pixels deliberately: since arc length = Radius * angle, the SAME small value here (e.g. 3-5) produces a proportionally larger pixel gap as Radius grows, so the ring still tiles evenly and reads as a clean circle at any size without retuning per-radius. Clamped internally to each wedge's own AngleStep, so an oversized value can never invert a wedge's arc (start angle crossing past its end angle) rather than just shrinking it to zero width. *(from Circular Panel)* |
+| `Show Wedge Debug` | Boolean | `false` | Draws every wedge's hierarchy index (#0, #1...), its start/end edges and angle range, and a green arrow showing where #0 starts and which way the count goes. On a Radial Menu it also highlights the hovered wedge and draws the last stick direction in blue. Works in the Designer and in PIE; turn it off for shipping. *(from Circular Panel)* |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
 
 ### Child Slot Properties
@@ -70,28 +113,58 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 | Function | Returns | What it does |
 | --- | --- | --- |
-| `Update Selection From Direction(Vector 2D Direction)` |  | Gamepad/analog-stick entry point: feed the stick's raw 2D axis value (e.g. from an Enhanced Input action) every frame the wheel is open. Resolves to a wedge via the exact same angle math the mouse-hover path uses, sharing the same "currently hovered" state, and fires OnWedgeHovered if the result changed. A near-zero Direction resolves to "nothing hovered", the stick equivalent of the mouse dead zone. Direction must already be in the same angle convention as StartAngle - standard screen-space, Y-down (see StartAngle). Many Enhanced Input 2D axis actions report +Y as "up"; if yours does, negate Y before passing it in here, or "push stick up" will select the wedge at the bottom of the wheel instead of the top. |
-| `Confirm Selection()` |  | Confirms whatever wedge is currently hovered (via mouse or UpdateSelectionFromDirection) - fires OnWedgeSelected for it, or OnRadialMenuCancelled if nothing is currently hovered. The gamepad equivalent of a mouse click. |
-| `Get Wedge Widget(Integer Wedge Index)` | Widget | One-hop convenience: GetChildAt(WedgeIndex) with bounds checking, for when all you actually want is the wedge's widget rather than juggling an index yourself - e.g. bind directly to OnWedgeHovered/OnWedgeSelected and call this with the event's own WedgeIndex to get straight to the widget you're about to highlight/act on. Returns nullptr if WedgeIndex is out of range (including INDEX_NONE, e.g. straight from an OnWedgeHovered call where nothing is hovered). *(pure)* |
-| `Get Current Hovered Wedge Index()` | Integer | Whatever HandleWedgeHovered last resolved to (mouse or UpdateSelectionFromDirection) - INDEX_NONE if nothing is currently hovered. Query this directly instead of tracking OnWedgeHovered's value in your own variable if you just need the current state (e.g. from ConfirmSelection-adjacent logic). *(pure)* |
+| `Update Selection From Direction(Vector 2D Direction)` |  | Gamepad input: call it every frame the wheel is open with the stick's value. Pushing past StickDeadZone hovers the wedge the stick points at; letting the stick go back to center clears the hover (unless bKeepHoverOnStickCenter) and, in On Stick Release mode, selects the last hovered wedge.<br>`Direction`: Raw stick value, X right and Y up (Y down if bInputYPointsUp is off). |
+| `Update Selection From Mouse Delta(Vector 2D Mouse Delta)` |  | GTA-style mouse steering: call it every frame the wheel is open with the mouse delta (Enhanced Input "Mouse XY 2D-Axis"). The deltas push a virtual stick that picks the wedge, so the cursor never touches the UI. Call ResetDirectionInput when the wheel opens and ConfirmSelection when the open key is released.<br>`Mouse Delta`: This frame's mouse movement, +Y up (Unreal's default). |
+| `Reset Direction Input()` |  | Recenters the stick and the mouse virtual stick. Call it when the wheel opens so the last direction doesn't carry over. |
+| `Confirm Selection()` |  | Confirms the hovered wedge: selects it (or unselects it in Multi mode if it was selected), or fires OnRadialMenuCancelled when nothing is hovered. Call it from a confirm button, or from the open key's release on hold-to-open wheels. |
+| `Select Wedge(Integer Wedge Index)` |  | Selects a wedge from code, following SelectionMode (in Single mode the old one is dropped). Fires OnWedgeSelected.<br>`Wedge Index`: Hierarchy index of the wedge. Out-of-range indexes are ignored. |
+| `Deselect Wedge(Integer Wedge Index)` |  | Unselects a wedge if it's selected, and fires OnWedgeDeselected.<br>`Wedge Index`: Hierarchy index of the wedge. |
+| `Clear Selection()` |  | Unselects every wedge, firing OnWedgeDeselected for each one. Call it when the wheel opens if each opening should start fresh. |
+| `Is Wedge Selected(Integer Wedge Index)` | Boolean | Checks whether a wedge is currently selected.<br>`Wedge Index`: Hierarchy index of the wedge.<br>Returns: True if it's selected. *(pure)* |
+| `Get Selected Wedges()` | Array of Integer | Lists the selected wedges, mainly for Multi mode.<br>Returns: Selected wedge indexes, in the order they were selected. *(pure)* |
+| `Get Selected Wedge()` | Integer | The selected wedge, for Single mode.<br>Returns: The selected wedge index (the first one in Multi mode), or -1 if nothing is selected. *(pure)* |
+| `Get Wedge Widget(Integer Wedge Index)` | Widget | Gets a wedge's widget so you can highlight or change it, e.g. straight from an OnWedgeHovered index.<br>`Wedge Index`: Hierarchy index of the wedge.<br>Returns: The wedge widget, or None if the index is out of range (including -1). *(pure)* |
+| `Get Current Hovered Wedge Index()` | Integer | The wedge hovered right now, by cursor, stick or mouse steering.<br>Returns: Its hierarchy index, or -1 if nothing is hovered. *(pure)* |
 | `Refresh Layout()` |  | Recomputes the circular layout immediately - call after changing Radius/StartAngle/SweepAngle at runtime via Blueprint/C++. *(from Circular Panel)* |
-| `Resolve Wedge Index From Angle(Float Cursor Angle Degrees)` | Integer | Resolves CursorAngleDegrees to a child index using this panel's current StartAngle/ SweepAngle/bClockwise/child count - the exact inverse of the position formula RearrangeChildren uses above. Returns INDEX_NONE if the angle falls outside the swept arc (only possible when SweepAngle < 360, i.e. a partial arc has a real gap between its two open ends), or if there are no children. Exposed publicly so any angle-based hit-test layer built on top of this panel (e.g. Radial Menu's own overlay, or Multi-Ring Radial Menu resolving a wedge once it already knows which ring) funnels through this one implementation - never duplicate this math elsewhere. *(pure)* *(from Circular Panel)* |
+| `Get Wedge Angle Range(Integer Wedge Index, Float Out Start Angle, Float Out End Angle)` | Boolean | Gets the slice of the circle a wedge owns. Wedges are split evenly in hierarchy order, and each one is centered on where its child sits, so layout and hit-testing both read from here and can't drift apart.<br>`Wedge Index`: Hierarchy index of the child.<br>`Out Start Angle`: Edge the wedge starts at, in degrees (screen-space, Y-down).<br>`Out End Angle`: Edge the wedge ends at, one step further in the panel's direction (lower than start when counter-clockwise).<br>Returns: False if WedgeIndex is out of range. *(pure)* *(from Circular Panel)* |
+| `Resolve Wedge Index From Angle(Float Cursor Angle Degrees)` | Integer | Finds which wedge owns an angle by checking it against every wedge's range from GetWedgeAngleRange. Mouse, gamepad and the Multi-Ring menu all go through this one function.<br>`Cursor Angle Degrees`: Angle to test, any value (it gets wrapped), screen-space Y-down.<br>Returns: The wedge's hierarchy index, or INDEX_NONE if no wedge covers it (the open gap of a partial sweep, or no children). *(pure)* *(from Circular Panel)* |
 | `Get Grouper Slot(Integer Child Index)` | UMGGrouperSlot | Convenience slot accessor, since UPanelWidget's Slots array is typed as the base UPanelSlot. *(from Panel Base)* |
 
 ### Events
 
 | Event | Params | Fires when |
 | --- | --- | --- |
-| `On Wedge Hovered` | `Wedge Index` (Integer) | Fires when a wedge starts being hovered - mouse movement over the disc, or a different result from UpdateSelectionFromDirection. Always fires with a real wedge index (never INDEX_NONE); pairs with OnWedgeUnhovered below the same way Radial Button/RadialArcButton's own OnHovered/OnUnhovered do, so apply your highlight here and clear it there rather than checking for a sentinel value in one combined event. |
-| `On Wedge Unhovered` | `Wedge Index` (Integer) | Fires when the previously-hovered wedge stops being hovered - moving to a different wedge, into the dead zone, off the disc entirely, or a stick returning to center. WedgeIndex is the wedge that was just left (always a real index, never INDEX_NONE). Clear whatever highlight you applied in OnWedgeHovered here. |
-| `On Wedge Selected` | `Wedge Index` (Integer) | Fires on mouse click/release over a wedge (outside the dead zone), or when ConfirmSelection() is called while a wedge is currently hovered. |
-| `On Radial Menu Cancelled` | - | Fires when a click/release lands inside the dead zone, or ConfirmSelection() is called while nothing is currently hovered. |
-| `On Wedge Drag Detected` | `Wedge Index` (Integer) | Panel-level mirror of Radial Button/Radial Arc Button's own per-instance OnDragDetected/OnDragEnter/OnDragLeave/OnDropped - bind these here instead if you'd rather handle every wedge's drag events from one place (switching on WedgeIndex) than bind individually on each button. The two systems are independent and can coexist: a button's own events fire for drags on that specific button regardless of which panel (if any) it's in; these fire from the Radial Menu's own wedge-level angle-based hit-testing, for ANY wedge content (not just Radial Button/Radial Arc Button - even a plain Image wedge fires these). Fires once a press on a wedge moves past Slate's drag threshold - a drag has genuinely started from that wedge, as opposed to a click. Purely a notification; the drag is already underway by the time this fires. |
-| `On Wedge Drag Enter` | `Wedge Index` (Integer), `Dragged Wedge Index` (Integer) | Fires while a drag (started from another wedge in this same Radial Menu) is hovering over WedgeIndex, before it's dropped - use for drop-target highlighting. DraggedWedgeIndex is the wedge the drag originated from. |
-| `On Wedge Drag Leave` | `Wedge Index` (Integer), `Dragged Wedge Index` (Integer) | Fires when a drag (started from another wedge in this same Radial Menu) stops hovering over WedgeIndex without dropping there. |
-| `On Wedge Dropped` | `Wedge Index` (Integer), `Dragged Wedge Index` (Integer) | Fires when a drag started from DraggedWedgeIndex is released over WedgeIndex - the primitive for reordering/swapping wedge content by drag (e.g. call SetContent on both wedges' widgets to swap them). Only fires for drags that originated from a wedge on this same Radial Menu; drops of anything else are ignored. |
+| `On Wedge Hovered` | `Wedge Index` (Integer) | Fires when a wedge starts being hovered, from the cursor, the stick or the mouse steering. Put your highlight on here and take it off in OnWedgeUnhovered. |
+| `On Wedge Unhovered` | `Wedge Index` (Integer) | Fires when the hovered wedge stops being hovered: the pointer moved to another wedge, into the cancel area, off the wheel, or the stick went back to center (unless bKeepHoverOnStickCenter). |
+| `On Wedge Selected` | `Wedge Index` (Integer) | Fires every time a wedge gets selected, by the SelectTrigger, a click, ConfirmSelection or SelectWedge. Confirming an already-selected wedge in Single mode fires it again, so "pick and close" always gets its event. |
+| `On Wedge Deselected` | `Wedge Index` (Integer) | Fires when a wedge stops being selected: another one replaced it in Single mode, it was toggled off in Multi mode, or DeselectWedge / ClearSelection ran. |
+| `On Selection Changed` | - | Fires once after any change to the selected set. Handy when you just restyle every wedge from GetSelectedWedges. |
+| `On Radial Menu Cancelled` | - | Fires when a click or release lands in the cancel area (DeadZoneRadius), or ConfirmSelection runs with nothing hovered. Use it to close the wheel without a pick. |
+| `On Wedge Drag Detected` | `Wedge Index` (Integer) | Fires when a press on a wedge turns into a drag. Works for any wedge content, even a plain Image. The drag is already underway when it fires. |
+| `On Wedge Drag Enter` | `Wedge Index` (Integer), `Dragged Wedge Index` (Integer) | Fires when a drag from another wedge of this menu moves over WedgeIndex. Use it for drop-target highlighting. |
+| `On Wedge Drag Leave` | `Wedge Index` (Integer), `Dragged Wedge Index` (Integer) | Fires when that drag moves off WedgeIndex without dropping. Clear the drop-target highlight here. |
+| `On Wedge Dropped` | `Wedge Index` (Integer), `Dragged Wedge Index` (Integer) | Fires when a drag from DraggedWedgeIndex is released over WedgeIndex. Swap the two wedges' content here to let players reorder the wheel. Drags from anywhere else are ignored. |
 
 ### Data Types
+
+#### UMGGrouperRadialSelectionMode
+
+How many wedges a radial menu keeps selected at once.
+
+| Value | What it means |
+| --- | --- |
+| `Single` | One wedge at a time. Selecting another one deselects the old one. |
+| `Multi` | Any number of wedges. Confirming a selected wedge again deselects it (except in On Hover, where hovering only adds). |
+
+#### UMGGrouperRadialSelectTrigger
+
+What turns a hovered wedge into a selected one.
+
+| Value | What it means |
+| --- | --- |
+| `On Hover` | The hovered wedge is selected right away. For fast wheels: flick and close. |
+| `On Confirm` | Hover, then click or call ConfirmSelection (e.g. A button, or Tab released). |
+| `On Stick Release` | Flick the stick at a wedge and let go: selected when the stick returns to center. The mouse cursor behaves like On Confirm here. |
 
 #### UMGGrouperSizeMode
 

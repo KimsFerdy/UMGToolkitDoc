@@ -28,7 +28,7 @@ A full weapon wheel: hold a button to open it, slow time, pick with the mouse or
 In your Player Controller:
 
 1. On **Tab pressed**: Create Widget, Add to Viewport, **Set Global Time Dilation** `0.2`, show the mouse cursor and set input mode to Game and UI.
-2. Every tick while open, if using a gamepad: **Update Selection From Direction** with the right stick (Y flipped).
+2. Every tick while open, if using a gamepad: **Update Selection From Direction** with the right stick, as it comes. For a hidden cursor, see Mouse Steering on the [Radial Menu](../radial/radial-menu.md) page.
 3. On **Tab released**: call **Confirm Selection** on the menu, set time dilation back to `1` and hide the cursor.
 
 Confirm Selection fires On Wedge Selected if something is hovered, or On Radial Menu Cancelled if not, so releasing in the middle cancels.
