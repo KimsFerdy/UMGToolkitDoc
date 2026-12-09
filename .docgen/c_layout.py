@@ -26,7 +26,7 @@ dict(slug='layout/circular-panel', title='Circular Panel', cls=['UUMGGrouperCirc
      intro='Circular Panel puts every child on a ring around its own center. It stays a true circle wherever you put it, so you don\'t have to tune "Size to Content" or parent alignment. It\'s also the base of the whole [Radial Menu](../radial/radial-menu.md) family.',
      good=['Perk rings and color pickers', 'Loading spinners made of icons', 'A base to build your own radial layouts'],
      setup=['Drag **Circular Panel** from the palette and center it.', 'Set **Radius** in pixels.', 'Set **Sweep Angle**: `360` for a full ring, less for an arc.', 'Set **Start Angle** for where the first child sits (`-90` is the top).', 'Drop children in. They spread out evenly.'],
-     tips=['**Wedge Margin Degrees** adds a gap between [Radial Arc Button](../radial/radial-arc-button.md) slices. It doesn\'t affect other children.', 'Want clicks anywhere in a slice to count? Use [Radial Menu](../radial/radial-menu.md), which is a Circular Panel with hit testing.', SHAPED_TIP],
+     tips=['**Wedge Margin Degrees** adds a gap between [Radial Arc Button](../radial/radial-arc-button.md) slices. It doesn\'t affect other children.', 'Tick **Show Wedge Debug** to see every child index, its slice and which way the count goes.', 'Want clicks anywhere in a slice to count? Use [Radial Menu](../radial/radial-menu.md), which is a Circular Panel with hit testing.', SHAPED_TIP],
      see=['radial/radial-menu', 'layout/orbital-stat-viewer', 'layout/radar-panel']),
 
 dict(slug='layout/triangular-panel', title='Triangular Panel', cls=['UUMGGrouperTriangularPanel'], slot='UUMGGrouperSlot',

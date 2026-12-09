@@ -13,7 +13,7 @@ Things that don't work yet, or work in a way you might not expect. Each one has 
 
 * **Radial Menu** owns all input over the disc, so a Button inside a wedge won't get its own click. Use On Wedge Selected.
 * **Radial Menu** draws no hover highlight. Do it in On Wedge Hovered.
-* **Multi-Ring Radial Menu** has no stick input yet. Mouse and touch only.
+* **Multi-Ring Radial Menu**: a stick direction can't say which ring you mean, so stick and mouse steering use **Active Ring Index**. Switch it from your own input.
 
 ## Rendering
 

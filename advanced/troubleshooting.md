@@ -16,7 +16,7 @@ Stretch it over the full screen. In a small slot it can only draw inside that sl
 
 ## Radial Menu: stick picks the opposite wedge
 
-Flip the stick's Y before **Update Selection From Direction**. Screen space has Y pointing down.
+Check **Input Y Points Up** on the menu. Leave it on and pass the raw stick value; if your Blueprint already flips Y, remove that flip. Tick **Show Wedge Debug** and compare the blue line with your thumb.
 
 ## A Reward Ladder rung never unlocks
 
