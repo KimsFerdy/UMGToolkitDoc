@@ -23,6 +23,8 @@ Radial Arc Button draws its own curved band, so you don't need pre-bent art. Ins
 
 * Icons inside sit in the middle of the band, not the middle of the circle.
 * **Arc Resolution** sets how smooth the curve is. 12 is plenty for most wheels.
+* Set the Background brush **Draw As** to **Box** for a bent 9-slice: the corners keep their real pixel size and only the middle stretches along the arc. Margins set in the [Nine-Slice Editor](../editor/nine-slice-editor.md) carry over. **Border** does the same with a hollow middle.
+* The texture top faces outward. Tick **Texture Top Faces Center** to flip it.
 * On its own (outside a ring), Inner and Outer Radius are plain pixel distances.
 * Inside a Circular Panel or Radial Menu, **Arc Start Angle** and **Arc End Angle** are greyed out: the panel sets them from the wedge slice.
 
@@ -36,6 +38,7 @@ Radial Arc Button draws its own curved band, so you don't need pre-bent art. Ins
 | `Inner Radius` | Float | `-20` |  |
 | `Outer Radius` | Float | `20` |  |
 | `Arc Resolution` | Integer | `12` |  |
+| `Texture Top Faces Center` | Boolean | `false` | Off: the texture's top faces outward, so a frame with a title bar reads upright on the top wedge. On: the top faces the ring's center (the 1.0 behavior). |
 | `Arc Start Angle` | Float | `-22.5` | Where the arc starts, in degrees (0 = right, Y-down). Only used on a standalone button: inside a Circular Panel or Radial Menu the panel sets it from the wedge's slot every layout, so it's greyed out there. |
 | `Arc End Angle` | Float | `22.5` | Where the arc ends, in degrees. Same rule as ArcStartAngle: greyed out and panel-driven inside a Circular Panel or Radial Menu. |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
