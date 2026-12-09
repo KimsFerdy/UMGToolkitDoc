@@ -41,7 +41,7 @@ Every widget in the plugin, with what it's for. They all show up in the Widget D
 | [Layered Resource Bar](../progress/layered-resource-bar.md) | Health and shield overlaid in the same bar. |
 | [Dominance Radial](../progress/dominance-radial.md) | A donut where every slice is a share of the total, so growing one shrinks the rest. |
 | [Dominance Bar](../progress/dominance-bar.md) | Same share math as Dominance Radial, as a straight tug-of-war bar. |
-| [Quick Ability Bar](../progress/quick-ability-bar.md) | An ability bar with cooldown wipes, charge pips and keybinds, in four layouts. |
+| [Quick Ability Bar](../progress/quick-ability-bar.md) | A hotbar that holds your own buttons and adds keybinds, cooldowns, charges and frames on top. |
 
 ## Trees & Progression
 

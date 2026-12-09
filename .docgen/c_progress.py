@@ -89,12 +89,25 @@ dict(slug='progress/dominance-bar', title='Dominance Bar', cls=['UUMGGrouperDomi
      tips=['Vertical fills from the bottom, entry 0 at the bottom.'],
      see=['progress/dominance-radial']),
 
-dict(slug='progress/quick-ability-bar', title='Quick Ability Bar', cls=['UUMGGrouperQuickAbilityBar'],
-     tagline='An ability bar with cooldown wipes, charge pips and keybinds, in four layouts.',
-     gifs=[('quick-ability-bar.gif', 'Six abilities with cooldown wipes and charge pips, Layout Style switched Horizontal > Vertical > Grid > Radial with the same slots')],
-     intro='One list of ability slots, four layouts: Horizontal, Vertical, Grid and Radial. Switching layout never touches your data. Each slot has a clock-wipe cooldown, charge pips and a keybind label.',
-     good=['Action and hotbars', 'Radial quick-slots for controllers', 'Item belts'],
-     setup=['Drag **Quick Ability Bar** from the palette.', 'Add **Slots**: icon, keybind label, max charges.', 'Pick **Layout Style** and set **Slot Size** and **Slot Spacing**.', 'At runtime call **Set Slot Cooldown** (1 = just used, 0 = ready) and **Set Slot Charges**.'],
-     tips=['**On Cooldown Complete** fires once when a slot becomes ready. Flash it there.', '**On Charge Changed** fires whenever charges go up or down.', 'Max Charges 1 hides the pips.', 'The cooldown wipe expects roughly square slots.'],
+dict(slug='progress/quick-ability-bar', title='Quick Ability Bar', cls=['UUMGGrouperAbilityBar'],
+     tagline='A hotbar that holds your own buttons and adds keybinds, cooldowns, charges and frames on top.',
+     gifs=[('quick-ability-bar.gif', 'Ten-slot hotbar with framed slots: two abilities used, cooldown wipes with seconds counting down, a ready flash, then Layout Style switched to Grid and Radial')],
+     intro='Drop your own widgets in (Buttons, your ability widgets, anything with hover effects or VFX) and the bar lays them out in slots. You keep full control of how each ability looks. The bar draws the hotbar parts every game needs on top: keybinds, a clock-wipe cooldown with a timer, charges, slot numbers and a ready flash, plus the bar background, slot frames and empty-slot art behind.',
+     good=['Action RPG hotbars', 'MMO action bars', 'Radial quick-slots for controllers', 'Item belts'],
+     setup=['Drag **Quick Ability Bar** from the palette.', 'Drop a widget in per ability (a Button with the icon as its style works well). Children fill slots in order; use a Spacer to leave a slot empty.', 'Set **Slot Count**, **Slot Size**, **Slot Spacing** and **Layout Style**.', 'Under **Slot Info**, give each slot its **Keybind** (or a **Keybind Icon**) and **Max Charges**.', 'Under **Art**, set **Bar Background**, **Slot Frame** and **Empty Slot Brush**. Box (9-slice) brushes stretch cleanly.', 'When an ability is used, call **Start Cooldown** (slot, seconds). The wipe, the timer and **On Cooldown Complete** take care of themselves.'],
+     sections=[
+('What Draws Where', """| Layer | What | Set in |
+| --- | --- | --- |
+| Behind | Bar Background, Slot Frame, Empty Slot Brush | Art |
+| Middle | Your widgets | The children |
+| In front | Slot Frame Front, cooldown wipe and timer, ready flash, charges, keybind, slot numbers | Art, Cooldown, Keybind, Charges, Slot Numbers |
+
+Every front part is optional, and keybind, charges and slot numbers each get a **Corner** and an **Offset**."""),
+('Cooldowns', """* **Start Cooldown** (slot, seconds) runs on game time, so pausing the game pauses it. The seconds show in the middle (**Show Cooldown Text**), with one decimal below **Decimals Below Seconds**.
+* **Set Slot Cooldown Percent** drives the wipe by hand if your own ability system owns the timer.
+* **Disable Slot On Cooldown** disables the slot widget so it can't be clicked until it's ready.
+* **Ready Flash Brush** fades out over the slot when the cooldown ends. **Flash Slot** plays it any time, e.g. when a charge comes back."""),
+     ],
+     tips=['Children are sized to **Slot Size**; their own Slot Size is ignored.', '**Cooldown Percent** in Slot Info previews the wipe right in the Designer.', '**Show Slot Numbers** draws 1-9, 0 on the slots, only on empty ones by default.', 'Old 1.0 bars still load as **Quick Ability Bar (Legacy)**. New bars should use this one.'],
      see=['progress/radial-progress-bar']),
 ]
