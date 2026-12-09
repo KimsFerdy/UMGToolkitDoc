@@ -25,6 +25,7 @@ A Tree Panel node has one parent. A Skill Web node can have several (**Prerequis
 * Loops are cut for you. A prerequisite that would make a loop is logged and skipped, and the rest of the node still works.
 * **Curve Strength** sets how much the connectors bend.
 * Connectors start and end at the node edges, so they never cross your icons.
+* Connectors into a locked node use **Locked Line Color** (Line) or the node Slot **Locked Connector Brush** (Ribbon). An empty locked brush falls back to the unlocked one.
 * Same node events and lock options as [Tree Panel](tree-panel.md).
 * Build from data with a **Skill Web Data** asset and **Populate From Data**.
 

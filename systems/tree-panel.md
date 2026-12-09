@@ -47,6 +47,8 @@ Any widget works as a node, even a plain Image. The panel wraps each one so it g
 
 Want one node to look different? Tick **Locked Look Override** on that node's Slot.
 
+Lines follow the lock too. The branch into a locked node uses **Locked Line Color** (or the Slot's **Locked Branch Image Brush** for Image branches). Nodes locked with No Visual Change keep their normal line.
+
 ## Building From Data
 
 Make a **Tree Data** asset (Content Browser > Miscellaneous > Data Asset) with one record per node, then call **Populate From Data**. Good for trees with a lot of nodes or ones loaded at runtime.
@@ -69,6 +71,7 @@ Make a **Tree Data** asset (Content Browser > Miscellaneous > Data Asset) with o
 | `Default Branch Style` | UMGGrouperTreeBranchStyle | `Line` |  |
 | `Line Thickness` | Float | `2` |  |
 | `Line Color` | Linear Color | `White` |  |
+| `Locked Line Color` | Linear Color | `0.3, 0.3, 0.3, 1` | Color of a Line branch leading into a locked node. Nodes locked with No Visual Change keep LineColor. |
 | `Draw Branches In Front` | Boolean | `false` |  |
 | `Locked Look` | UMGGrouperLockedLook |  | What locked nodes look like when they're locked with the Locked Look treatment: opacity, tint, desaturation and an optional lock icon. Any node can override it. |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
@@ -84,8 +87,10 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 | `Sibling Order` | Integer | `0` |  |
 | `Branch Style` | UMGGrouperTreeBranchStyle | `Line` |  |
 | `Branch Image Brush` | Slate Brush |  |  |
+| `Locked Branch Image Brush` | Slate Brush |  | Image the incoming branch uses while this node is locked. Leave it empty to keep Branch Image Brush. |
 | `Override Line Color` | Boolean | `false` |  |
 | `Line Color Override` | Linear Color | `White` |  |
+| `Locked Line Color Override` | Linear Color | `0.3, 0.3, 0.3, 1` | Used instead of the panel's Locked Line Color while this node is locked, when bOverrideLineColor is on. |
 | `Line Thickness Override` | Float | `2` |  |
 | `Position Offset` | Vector 2D | `ZeroVector` |  |
 | `Size` | Vector 2D | `100, 100` |  |
