@@ -24,6 +24,7 @@ A Tree Panel node has one parent. A Skill Web node can have several (**Prerequis
 
 * Loops are cut for you. A prerequisite that would make a loop is logged and skipped, and the rest of the node still works.
 * **Curve Strength** sets how much the connectors bend.
+* Connectors start and end at the node edges, so they never cross your icons.
 * Same node events and lock options as [Tree Panel](tree-panel.md).
 * Build from data with a **Skill Web Data** asset and **Populate From Data**.
 
@@ -39,6 +40,7 @@ A Tree Panel node has one parent. A Skill Web node can have several (**Prerequis
 | `Locked Line Color` | Linear Color | `0.3, 0.3, 0.3, 1` |  |
 | `Line Thickness` | Float | `2` |  |
 | `Draw Connectors In Front` | Boolean | `false` |  |
+| `Locked Look` | UMGGrouperLockedLook |  | What locked nodes look like when they're locked with the Locked Look treatment: opacity, tint, desaturation and an optional lock icon. Any node can override it. |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
 
 ### Child Slot Properties
@@ -53,6 +55,8 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 | `Size` | Vector 2D | `100, 100` |  |
 | `Is Locked` | Boolean | `false` | Whether this specific node is locked. Set via SetNodeLocked, which also handles scope (direct successors/entire downstream flow) and cascading - don't set this directly unless you're deliberately bypassing that. *(read only)* |
 | `Lock Treatment` | UMGGrouperLockTreatment | `GreyOut` | How this node is visually treated while locked. Only meaningful when bIsLocked is true. *(read only)* |
+| `Override Locked Look` | Boolean | `false` | Gives this node its own Locked Look instead of the panel's. |
+| `Locked Look Override` | UMGGrouperLockedLook |  | This node's own Locked Look, used when bOverrideLockedLook is on. |
 | `Connector Style` | UMGGrouperSkillWebConnectorStyle | `Line` | How every connector leading INTO this node (from each of its, possibly multiple, prerequisites) is rendered - same "the child/destination slot owns its own incoming branch's style" convention BranchStyle already uses, generalized to potentially several incoming connectors sharing this one style. |
 | `Override Line Style` | Boolean | `false` | If true, this node's Line-style incoming connectors use UnlockedLineColorOverride/LockedLineColorOverride/LineThicknessOverride instead of the owning panel's own UnlockedLineColor/LockedLineColor/LineThickness. Ignored unless ConnectorStyle is Line. |
 | `Unlocked Line Color Override` | Linear Color | `White` | Used instead of the panel's UnlockedLineColor for this node's incoming connectors while THIS node is not locked, when bOverrideLineStyle is true. |
@@ -88,6 +92,20 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 ### Data Types
 
+#### UMGGrouperLockedLook
+
+How a locked node looks when its treatment is Locked Look. Set once on the panel, override per node.
+
+| Field | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `Opacity` | Float | `0.4` | Opacity of the whole node while locked. 1 keeps it solid so connectors don't show through. |
+| `Tint` | Linear Color | `White` | Color multiplied over the node while locked. Dark grey reads as "locked" without making it see-through. |
+| `Desaturate` | Boolean | `true` | Draws the node with Unreal's disabled style: images get desaturated and buttons switch to their Disabled brush. |
+| `Lock Icon` | Slate Brush |  | Image drawn on top of the locked node, e.g. a padlock. Leave the image empty for no icon. Its Image Size is the icon size. |
+| `Icon Horizontal Alignment` | EHorizontalAlignment | `HAlign_Center` |  |
+| `Icon Vertical Alignment` | EVerticalAlignment | `VAlign_Center` |  |
+| `Icon Padding` | Margin | `0` | Space between the node's edges and the icon, for nudging it into a corner. |
+
 #### UMGGrouperLockScope
 
 | Value | What it means |
@@ -100,8 +118,9 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 | Value | What it means |
 | --- | --- |
-| `GreyOut` |  |
-| `Hide` |  |
+| `Locked Look` | Draws the node with the panel's Locked Look (opacity, tint, desaturation, lock icon - all up to you). |
+| `Hide` | Removes the node and everything locked under it from layout and rendering. |
+| `No Visual Change` | Leaves the node exactly as it is, for when your own node widget shows its locked state itself. |
 
 #### UMGGrouperSkillWebConnectorStyle
 

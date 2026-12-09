@@ -87,8 +87,9 @@ Static, authored configuration for one rung on a reward ladder: the progress val
 
 | Value | What it means |
 | --- | --- |
-| `GreyOut` |  |
-| `Hide` |  |
+| `Locked Look` | Draws the node with the panel's Locked Look (opacity, tint, desaturation, lock icon - all up to you). |
+| `Hide` | Removes the node and everything locked under it from layout and rendering. |
+| `No Visual Change` | Leaves the node exactly as it is, for when your own node widget shows its locked state itself. |
 
 ## See Also
 

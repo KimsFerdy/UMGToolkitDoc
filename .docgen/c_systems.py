@@ -15,7 +15,16 @@ dict(slug='systems/tree-panel', title='Tree Panel', cls=['UUMGGrouperTreePanel']
 ('Locking', '''**Set Node Locked** takes a **Scope** and a **Treatment**:
 
 * Scope: This Node Only, Direct Children, or Entire Flow (everything below it).
-* Treatment: Grey Out (dimmed and disabled, keeps its place) or Hide (collapsed, and its whole branch hides too).'''),
+* Treatment: **Locked Look** (keeps its place, drawn with the panel's Locked Look), **Hide** (collapsed, and its whole branch hides too), or **No Visual Change** (your node widget shows the locked state itself).
+
+**Locked Look** (on the panel, under Locked Look) is yours to style:
+
+* **Opacity**: 1 keeps locked nodes solid, lower makes them see-through.
+* **Tint**: a color multiplied over the node. Dark grey reads as locked without fading it.
+* **Desaturate**: draws it in Unreal's disabled style (images go grey, buttons use their Disabled brush).
+* **Lock Icon**: any image drawn on top, like a padlock, with alignment and padding to tuck it into a corner. Leave it empty for no icon.
+
+Want one node to look different? Tick **Locked Look Override** on that node's Slot.'''),
 ('Building From Data', 'Make a **Tree Data** asset (Content Browser > Miscellaneous > Data Asset) with one record per node, then call **Populate From Data**. Good for trees with a lot of nodes or ones loaded at runtime.'),
      ],
      tips=['**Get Node Widget** gets you the actual widget for a Node ID.', 'New nodes get a placeholder Node ID. Rename it right away.', 'Node IDs are case sensitive.', 'Large trees: wrap the panel in a Scroll Box. There\'s no built-in zoom yet.'],
@@ -48,7 +57,7 @@ dict(slug='systems/skill-web', title='Skill Web', cls=['UUMGGrouperSkillWeb'], s
      intro='A Tree Panel node has one parent. A Skill Web node can have several (**Prerequisite IDs**), so you can build "needs A and B" unlocks and nodes you can reach from more than one path. You place nodes by hand, and curved connectors join them. Connectors light up on their own when the node they lead into unlocks.',
      good=['Passive skill constellations', 'Crafting recipe webs', 'Star maps and research webs'],
      setup=['Drag **Skill Web** from the palette.', 'Drop nodes in. Under Slot, set **Node ID** and **Position**.', 'Fill **Prerequisite IDs** with the nodes each one needs. Empty means a starting node.', 'Pick a **Connector Style**: Line, or Ribbon (a textured band that can use a material).', 'Bind **On Node Clicked** and call **Set Node Locked** to unlock.'],
-     tips=['Loops are cut for you. A prerequisite that would make a loop is logged and skipped, and the rest of the node still works.', '**Curve Strength** sets how much the connectors bend.', 'Same node events and lock options as [Tree Panel](tree-panel.md).', 'Build from data with a **Skill Web Data** asset and **Populate From Data**.'],
+     tips=['Loops are cut for you. A prerequisite that would make a loop is logged and skipped, and the rest of the node still works.', '**Curve Strength** sets how much the connectors bend.', 'Connectors start and end at the node edges, so they never cross your icons.', 'Same node events and lock options as [Tree Panel](tree-panel.md).', 'Build from data with a **Skill Web Data** asset and **Populate From Data**.'],
      see=['systems/tree-panel']),
 ]
 

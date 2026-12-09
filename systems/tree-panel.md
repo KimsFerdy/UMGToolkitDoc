@@ -36,7 +36,16 @@ Any widget works as a node, even a plain Image. The panel wraps each one so it g
 **Set Node Locked** takes a **Scope** and a **Treatment**:
 
 * Scope: This Node Only, Direct Children, or Entire Flow (everything below it).
-* Treatment: Grey Out (dimmed and disabled, keeps its place) or Hide (collapsed, and its whole branch hides too).
+* Treatment: **Locked Look** (keeps its place, drawn with the panel's Locked Look), **Hide** (collapsed, and its whole branch hides too), or **No Visual Change** (your node widget shows the locked state itself).
+
+**Locked Look** (on the panel, under Locked Look) is yours to style:
+
+* **Opacity**: 1 keeps locked nodes solid, lower makes them see-through.
+* **Tint**: a color multiplied over the node. Dark grey reads as locked without fading it.
+* **Desaturate**: draws it in Unreal's disabled style (images go grey, buttons use their Disabled brush).
+* **Lock Icon**: any image drawn on top, like a padlock, with alignment and padding to tuck it into a corner. Leave it empty for no icon.
+
+Want one node to look different? Tick **Locked Look Override** on that node's Slot.
 
 ## Building From Data
 
@@ -61,6 +70,7 @@ Make a **Tree Data** asset (Content Browser > Miscellaneous > Data Asset) with o
 | `Line Thickness` | Float | `2` |  |
 | `Line Color` | Linear Color | `White` |  |
 | `Draw Branches In Front` | Boolean | `false` |  |
+| `Locked Look` | UMGGrouperLockedLook |  | What locked nodes look like when they're locked with the Locked Look treatment: opacity, tint, desaturation and an optional lock icon. Any node can override it. |
 | `Default Size Mode` | UMGGrouperSizeMode | `Fixed` | Size mode newly-added children default to. Each slot can override this afterward via SizeMode. *(from Panel Base)* |
 
 ### Child Slot Properties
@@ -81,6 +91,8 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 | `Size` | Vector 2D | `100, 100` |  |
 | `Is Locked` | Boolean | `false` |  *(read only)* |
 | `Lock Treatment` | UMGGrouperLockTreatment | `GreyOut` |  *(read only)* |
+| `Override Locked Look` | Boolean | `false` | Gives this node its own Locked Look instead of the panel's. |
+| `Locked Look Override` | UMGGrouperLockedLook |  | This node's own Locked Look, used when bOverrideLockedLook is on. |
 
 ### Functions
 
@@ -117,6 +129,20 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 | `Line` |  |
 | `Image` |  |
 
+#### UMGGrouperLockedLook
+
+How a locked node looks when its treatment is Locked Look. Set once on the panel, override per node.
+
+| Field | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `Opacity` | Float | `0.4` | Opacity of the whole node while locked. 1 keeps it solid so connectors don't show through. |
+| `Tint` | Linear Color | `White` | Color multiplied over the node while locked. Dark grey reads as "locked" without making it see-through. |
+| `Desaturate` | Boolean | `true` | Draws the node with Unreal's disabled style: images get desaturated and buttons switch to their Disabled brush. |
+| `Lock Icon` | Slate Brush |  | Image drawn on top of the locked node, e.g. a padlock. Leave the image empty for no icon. Its Image Size is the icon size. |
+| `Icon Horizontal Alignment` | EHorizontalAlignment | `HAlign_Center` |  |
+| `Icon Vertical Alignment` | EVerticalAlignment | `VAlign_Center` |  |
+| `Icon Padding` | Margin | `0` | Space between the node's edges and the icon, for nudging it into a corner. |
+
 #### UMGGrouperLockScope
 
 | Value | What it means |
@@ -129,8 +155,9 @@ Select a child in the hierarchy to see these in its Details panel, under **Slot*
 
 | Value | What it means |
 | --- | --- |
-| `GreyOut` |  |
-| `Hide` |  |
+| `Locked Look` | Draws the node with the panel's Locked Look (opacity, tint, desaturation, lock icon - all up to you). |
+| `Hide` | Removes the node and everything locked under it from layout and rendering. |
+| `No Visual Change` | Leaves the node exactly as it is, for when your own node widget shows its locked state itself. |
 
 ## See Also
 
