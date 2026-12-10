@@ -32,7 +32,7 @@ SUMMARY = [
                        'layout/flow-box', 'layout/fill-flow', 'layout/accordion-flow']),
     ('Radial Menus', ['radial/radial-menu', 'radial/multi-ring-radial-menu', 'radial/radial-button', 'radial/radial-arc-button']),
     ('Progress Bars & Gauges', ['progress/radial-progress-bar', 'progress/segmented-arc-gauge', 'progress/hexagonal-progress-ring',
-                                'progress/striped-progress-bar', 'progress/zigzag-progress-bar', 'progress/orb-progress-bar',
+                                'progress/striped-progress-bar', 'progress/zigzag-progress-bar', 'progress/curved-bar',
                                 'progress/stacked-bar', 'progress/layered-resource-bar', 'progress/dominance-radial',
                                 'progress/dominance-bar', 'progress/quick-ability-bar']),
     ('Trees & Progression', ['systems/tree-panel', 'systems/reward-ladder', 'systems/skill-web']),

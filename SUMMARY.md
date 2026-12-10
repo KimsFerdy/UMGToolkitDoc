@@ -36,7 +36,7 @@
 * [Hexagonal Progress Ring](progress/hexagonal-progress-ring.md)
 * [Striped Progress Bar](progress/striped-progress-bar.md)
 * [Zigzag Progress Bar](progress/zigzag-progress-bar.md)
-* [Orb Progress Bar](progress/orb-progress-bar.md)
+* [Curved Bar](progress/curved-bar.md)
 * [Stacked Bar](progress/stacked-bar.md)
 * [Layered Resource Bar](progress/layered-resource-bar.md)
 * [Dominance Radial](progress/dominance-radial.md)

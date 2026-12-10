@@ -36,7 +36,7 @@ Every widget in the plugin, with what it's for. They all show up in the Widget D
 | [Hexagonal Progress Ring](../progress/hexagonal-progress-ring.md) | A cooldown ring in the shape of a hexagon. |
 | [Striped Progress Bar](../progress/striped-progress-bar.md) | A bar made of slanted stripes that can taper from thin to thick. |
 | [Zigzag Progress Bar](../progress/zigzag-progress-bar.md) | A bar that follows a zigzag path, with a hook to make it tremble. |
-| [Orb Progress Bar](../progress/orb-progress-bar.md) | Pushes a percent into your material. The orb, liquid or glow is all your material. |
+| [Curved Bar](../progress/curved-bar.md) | A health or stamina bar bent along an arc, with a damage trail. |
 | [Stacked Bar](../progress/stacked-bar.md) | Several full health bars stacked behind each other, drained one at a time. |
 | [Layered Resource Bar](../progress/layered-resource-bar.md) | Health and shield overlaid in the same bar. |
 | [Dominance Radial](../progress/dominance-radial.md) | A donut where every slice is a share of the total, so growing one shrinks the rest. |

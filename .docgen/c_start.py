@@ -9,7 +9,7 @@ UMGToolkit is 60 of those widgets, already built in C++. They sit in the Widget 
 | --- | --- |
 | [Layout Panels](layout/grid-panel.md) | Grid, Oblique, Circular, Triangular, Hexagonal, Radar, Bento Grid, Orbital Stat Viewer, Flow Box, Fill Flow, Accordion Flow |
 | [Radial Menus](radial/radial-menu.md) | Radial Menu, Multi-Ring Radial Menu, Radial Button, Radial Arc Button |
-| [Progress Bars & Gauges](progress/radial-progress-bar.md) | Radial, Segmented Arc, Hexagonal Ring, Striped, Zigzag, Orb, Stacked, Layered Resource, Dominance Radial, Dominance Bar, Quick Ability Bar |
+| [Progress Bars & Gauges](progress/radial-progress-bar.md) | Radial, Segmented Arc, Hexagonal Ring, Striped, Zigzag, Curved, Stacked, Layered Resource, Dominance Radial, Dominance Bar, Quick Ability Bar |
 | [Trees & Progression](systems/tree-panel.md) | Tree Panel, Reward Ladder, Skill Web |
 | [Inventory & Shop](inventory/inventory-grid.md) | Drag-Drop Inventory Grid, Equipment Slots Ring, Shop Carousel, Tactical Formation Selector, Player Card |
 | [HUD & World-Space UI](hud/minimap-radar.md) | Minimap Radar, World Follower, Presenter, Floating Combat Text, Notification Feed, Crosshair Modifiers |
