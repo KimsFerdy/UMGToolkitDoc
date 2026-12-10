@@ -6,7 +6,7 @@
 
 Stock UMG gives you boxes, canvases and one progress bar. Everything else a game UI needs, like a weapon wheel, a talent tree, an inventory you can drag items around in or a minimap, you end up building yourself in Blueprint. Then you build it again in the next project.
 
-UMGToolkit is 60 of those widgets, already built in C++. They sit in the Widget Designer palette next to the stock ones, under **UMG ToolKit**. You drop them in, give them your own brushes and materials, and drive them from Blueprint.
+UMGToolkit is 60 of those widgets, already built in C++. They sit in the Widget Designer palette next to the stock ones, under **UMG ToolKit**, each named **UMGTK** plus the widget name (UMGTK Radial Menu, UMGTK Button...). You drop them in, give them your own brushes and materials, and drive them from Blueprint.
 
 ## What's Inside
 

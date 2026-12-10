@@ -35,8 +35,8 @@ Radial Arc Button draws its own curved band, so you don't need pre-bent art. Ins
 | Property | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `Background` | Slate Brush |  |  |
-| `Inner Radius` | Float | `-20` |  |
-| `Outer Radius` | Float | `20` |  |
+| `Inner Radius` | Float | `-20` | Inner edge of the band. Inside a Circular Panel or Radial Menu it's an offset from the panel's Radius (-20 = 20 px inside the ring), on its own it's a plain pixel radius. |
+| `Outer Radius` | Float | `20` | Outer edge of the band. Same rule as Inner Radius: an offset from the panel's Radius inside a ring (20 = 20 px outside it), plain pixels on its own. |
 | `Arc Resolution` | Integer | `12` |  |
 | `Texture Top Faces Center` | Boolean | `false` | Off: the texture's top faces outward, so a frame with a title bar reads upright on the top wedge. On: the top faces the ring's center (the 1.0 behavior). |
 | `Arc Start Angle` | Float | `-22.5` | Where the arc starts, in degrees (0 = right, Y-down). Only used on a standalone button: inside a Circular Panel or Radial Menu the panel sets it from the wedge's slot every layout, so it's greyed out there. |

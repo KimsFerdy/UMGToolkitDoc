@@ -13,7 +13,7 @@
 
 Open any Widget Blueprint. In the **Palette** panel there's now a **UMG ToolKit** category with all the widgets in it.
 
-If you don't see it, type "Grouper" or a widget name like "Radial Menu" in the palette search box.
+If you don't see it, type "UMGTK" in the palette search box to list every widget in the kit. The same name works in Blueprint pickers and Cast nodes (Cast To UMGTK Radial Menu). In C++ and Python the classes keep their real names, e.g. `UUMGGrouperRadialMenu`.
 
 ## What Gets Installed
 

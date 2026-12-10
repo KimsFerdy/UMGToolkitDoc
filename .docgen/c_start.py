@@ -3,7 +3,7 @@ dict(slug='README', title='UMGToolkit', tagline='60+ runtime UMG widgets that st
      gifs=[('hero.gif', 'Fast montage: weapon wheel firing, Bento Grid tiling in, inventory drag-merge, Presenter line snapping to a part, constellation unlocking, crosshair charging, Trading Chart candle closing, Analog Cursor clicking a button')],
      intro='''Stock UMG gives you boxes, canvases and one progress bar. Everything else a game UI needs, like a weapon wheel, a talent tree, an inventory you can drag items around in or a minimap, you end up building yourself in Blueprint. Then you build it again in the next project.
 
-UMGToolkit is 60 of those widgets, already built in C++. They sit in the Widget Designer palette next to the stock ones, under **UMG ToolKit**. You drop them in, give them your own brushes and materials, and drive them from Blueprint.''',
+UMGToolkit is 60 of those widgets, already built in C++. They sit in the Widget Designer palette next to the stock ones, under **UMG ToolKit**, each named **UMGTK** plus the widget name (UMGTK Radial Menu, UMGTK Button...). You drop them in, give them your own brushes and materials, and drive them from Blueprint.''',
      sections=[
 ('What\'s Inside', '''| Category | Widgets |
 | --- | --- |
@@ -43,7 +43,7 @@ dict(slug='getting-started/installation', title='Installation',
 4. Restart the editor when it asks.'''),
 ('Check It Worked', '''Open any Widget Blueprint. In the **Palette** panel there's now a **UMG ToolKit** category with all the widgets in it.
 
-If you don't see it, type "Grouper" or a widget name like "Radial Menu" in the palette search box.'''),
+If you don't see it, type "UMGTK" in the palette search box to list every widget in the kit. The same name works in Blueprint pickers and Cast nodes (Cast To UMGTK Radial Menu). In C++ and Python the classes keep their real names, e.g. `UUMGGrouperRadialMenu`.'''),
 ('What Gets Installed', '''Two modules:
 
 * **UMGGrouper** (Runtime): all the widgets. This one ships in your packaged game.
