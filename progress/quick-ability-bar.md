@@ -44,7 +44,6 @@ Every front part is optional, and keybind, charges and slot numbers each get a *
 * Children are sized to **Slot Size**; their own Slot Size is ignored.
 * **Cooldown Percent** in Slot Info previews the wipe right in the Designer.
 * **Show Slot Numbers** draws 1-9, 0 on the slots, only on empty ones by default.
-* Old 1.0 bars still load as **Quick Ability Bar (Legacy)**. New bars should use this one.
 
 ## Reference
 
@@ -123,14 +122,14 @@ Every front part is optional, and keybind, charges and slot numbers each get a *
 
 #### UMGGrouperAbilityBarLayout
 
-How a UMGGrouperQuickAbilityBar arranges its Slots.
+How a Quick Ability Bar arranges its slots.
 
 | Value | What it means |
 | --- | --- |
 | `Horizontal` | A single row, left to right. |
 | `Vertical` | A single column, top to bottom. |
-| `Grid` | Rows x GridColumns, filled left-to-right then wrapping down, row-major. |
-| `Radial` | Arranged around a circle/arc at CurveRadius from this widget's own center. |
+| `Grid` | Rows of Grid Columns, filled left to right then down. |
+| `Radial` | Around a circle at Curve Radius from the bar's center. |
 
 #### UMGGrouperAbilityBarSlotInfo
 

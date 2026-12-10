@@ -109,6 +109,6 @@ Every front part is optional, and keybind, charges and slot numbers each get a *
 * **Disable Slot On Cooldown** disables the slot widget so it can't be clicked until it's ready.
 * **Ready Flash Brush** fades out over the slot when the cooldown ends. **Flash Slot** plays it any time, e.g. when a charge comes back."""),
      ],
-     tips=['Children are sized to **Slot Size**; their own Slot Size is ignored.', '**Cooldown Percent** in Slot Info previews the wipe right in the Designer.', '**Show Slot Numbers** draws 1-9, 0 on the slots, only on empty ones by default.', 'Old 1.0 bars still load as **Quick Ability Bar (Legacy)**. New bars should use this one.'],
+     tips=['Children are sized to **Slot Size**; their own Slot Size is ignored.', '**Cooldown Percent** in Slot Info previews the wipe right in the Designer.', '**Show Slot Numbers** draws 1-9, 0 on the slots, only on empty ones by default.'],
      see=['progress/radial-progress-bar']),
 ]
