@@ -30,7 +30,7 @@ The full list with one line per widget is in [All Widgets](reference/all-widgets
 Then read **[Core Concepts](getting-started/core-concepts.md)**. It's short, and it explains the three rules every widget follows. Most "why isn't this updating" questions are answered there.
 
 Want to build a whole screen? The **Recipes** section walks through a [weapon wheel](recipes/weapon-wheel.md), a [talent tree](recipes/talent-tree.md), an [inventory screen](recipes/inventory-screen.md), an [options menu](recipes/options-menu.md), [enemy nameplates](recipes/enemy-nameplates.md) and a [stock market minigame](recipes/stock-market-minigame.md).'''),
-('Supported Engines', 'Unreal Engine 5.2 to 5.8, compiled and checked on each version for Windows (Win64). Developed and tested on Windows with UE 5.4. Mac, Linux, Android and iOS use the same platform-neutral code but are not tested yet; this page will say so once they are.'),
+('Supported Engines', 'Unreal Engine 5.2 to 5.8, compiled and checked on each version for Windows (Win64), and compiled for Linux (game builds, UE 5.4). Developed and tested on Windows with UE 5.4. Mac, Android and iOS use the same platform-neutral code but are not tested yet; this page will say so once they are.'),
 ('Support', 'Found a bug or want a widget? Open an issue on [GitHub](https://github.com/KimsFerdy/UMGToolkitDoc/issues).'),
      ]),
 

@@ -44,7 +44,7 @@ Want to build a whole screen? The **Recipes** section walks through a [weapon wh
 
 ## Supported Engines
 
-Unreal Engine 5.2 to 5.8, compiled and checked on each version for Windows (Win64). Developed and tested on Windows with UE 5.4. Mac, Linux, Android and iOS use the same platform-neutral code but are not tested yet; this page will say so once they are.
+Unreal Engine 5.2 to 5.8, compiled and checked on each version for Windows (Win64), and compiled for Linux (game builds, UE 5.4). Developed and tested on Windows with UE 5.4. Mac, Android and iOS use the same platform-neutral code but are not tested yet; this page will say so once they are.
 
 ## Support
 
