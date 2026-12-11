@@ -6,7 +6,7 @@ No. Everything is set up in the Widget Designer and driven from Blueprint.
 
 ## Does it work on mobile?
 
-Yes. The widgets are in a runtime module with no editor dependencies and package for Android and iOS. Radial menus, drag and drop and sliders work with touch.
+The widgets are plain engine C++ with no editor or platform-specific code, and radial menus, drag and drop and sliders take touch input. An Android test build is coming right after launch; this answer will be updated with the result.
 
 ## Does it work with a gamepad?
 

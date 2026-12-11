@@ -32,7 +32,7 @@ The full list with one line per widget is in [All Widgets](reference/all-widgets
 * **Your art, not ours.** Every visual is a Slate brush, so a texture, a color or a material. Nothing ships with a fixed look you have to fight.
 * **Events, not animations.** Widgets don't animate themselves. They change state instantly and fire an event (opened, hovered, unlocked, dismissed), and you play your own Widget Animation or tween on it. That's why they fit any art style.
 * **Blueprint first.** 220+ Blueprint functions and 90+ events. You don't need to touch C++, but the source is there if you want to.
-* **Ships in your game.** The widgets live in a runtime module with no editor dependencies, so they package for Windows, Mac, Linux, Android and iOS.
+* **Ships in your game.** The widgets live in a runtime module with no editor dependencies, so they package into shipping builds. The code is plain engine C++ (Core, Engine, UMG, Slate) with no platform-specific parts.
 
 ## Where to Start
 
@@ -44,7 +44,7 @@ Want to build a whole screen? The **Recipes** section walks through a [weapon wh
 
 ## Supported Engines
 
-Unreal Engine 5.2 and up, on Windows, Mac and Linux. Target platforms: Windows, Mac, Linux, Android and iOS.
+Unreal Engine 5.2 to 5.8, compiled and checked on each version for Windows (Win64). Developed and tested on Windows with UE 5.4. Mac, Linux, Android and iOS use the same platform-neutral code but are not tested yet; this page will say so once they are.
 
 ## Support
 

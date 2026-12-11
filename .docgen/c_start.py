@@ -24,13 +24,13 @@ The full list with one line per widget is in [All Widgets](reference/all-widgets
 * **Your art, not ours.** Every visual is a Slate brush, so a texture, a color or a material. Nothing ships with a fixed look you have to fight.
 * **Events, not animations.** Widgets don't animate themselves. They change state instantly and fire an event (opened, hovered, unlocked, dismissed), and you play your own Widget Animation or tween on it. That's why they fit any art style.
 * **Blueprint first.** 220+ Blueprint functions and 90+ events. You don't need to touch C++, but the source is there if you want to.
-* **Ships in your game.** The widgets live in a runtime module with no editor dependencies, so they package for Windows, Mac, Linux, Android and iOS.'''),
+* **Ships in your game.** The widgets live in a runtime module with no editor dependencies, so they package into shipping builds. The code is plain engine C++ (Core, Engine, UMG, Slate) with no platform-specific parts.'''),
 ('Where to Start', '''New here? Do **[Installation](getting-started/installation.md)**, then **[Quick Start](getting-started/quick-start.md)**. You'll have a working weapon wheel in about 5 minutes.
 
 Then read **[Core Concepts](getting-started/core-concepts.md)**. It's short, and it explains the three rules every widget follows. Most "why isn't this updating" questions are answered there.
 
 Want to build a whole screen? The **Recipes** section walks through a [weapon wheel](recipes/weapon-wheel.md), a [talent tree](recipes/talent-tree.md), an [inventory screen](recipes/inventory-screen.md), an [options menu](recipes/options-menu.md), [enemy nameplates](recipes/enemy-nameplates.md) and a [stock market minigame](recipes/stock-market-minigame.md).'''),
-('Supported Engines', 'Unreal Engine 5.2 and up, on Windows, Mac and Linux. Target platforms: Windows, Mac, Linux, Android and iOS.'),
+('Supported Engines', 'Unreal Engine 5.2 to 5.8, compiled and checked on each version for Windows (Win64). Developed and tested on Windows with UE 5.4. Mac, Linux, Android and iOS use the same platform-neutral code but are not tested yet; this page will say so once they are.'),
 ('Support', 'Found a bug or want a widget? Open an issue on [GitHub](https://github.com/KimsFerdy/UMGToolkitDoc/issues).'),
      ]),
 
